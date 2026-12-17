@@ -1,0 +1,36 @@
+{
+  "stage": "candidate",
+  "session": "release-78e314d42f2346dd9120221523deb3ba",
+  "config": "candidate-v1",
+  "request_id": "6934312268b5433882db844ee4774a15",
+  "answer": "Для тарифа Team максимальный размер одного файла — 1024 МиБ. [upload_limits:v2]",
+  "history_before": [
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ (1 ГиБ). Граница включается. [upload_limits:v2]"
+    }
+  ],
+  "history_after": [
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ (1 ГиБ). Граница включается. [upload_limits:v2]"
+    },
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ. [upload_limits:v2]"
+    }
+  ],
+  "history_preserved": true
+}

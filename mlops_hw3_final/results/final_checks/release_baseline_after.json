@@ -1,0 +1,52 @@
+{
+  "stage": "baseline_after",
+  "session": "release-78e314d42f2346dd9120221523deb3ba",
+  "config": "baseline-v1",
+  "request_id": "b64adc3e3f8944debb88caa7c711e150",
+  "answer": "Для тарифа Team максимальный размер одного файла — 1024 МиБ. [upload_limits:v2]",
+  "history_before": [
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ (1 ГиБ). Граница включается. [upload_limits:v2]"
+    },
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ. [upload_limits:v2]"
+    }
+  ],
+  "history_after": [
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ (1 ГиБ). Граница включается. [upload_limits:v2]"
+    },
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ. [upload_limits:v2]"
+    },
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ. [upload_limits:v2]"
+    }
+  ],
+  "history_preserved": true
+}

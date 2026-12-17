@@ -1,0 +1,22 @@
+[
+  {
+    "name": "repeated_tool_budget",
+    "status": "passed",
+    "request_id": "119fe64d403c474dbf5d98798c41d7a9",
+    "trace_id": "d746101049bd819f3a46052fa176b3de",
+    "error": "RuntimeError: Tool budget or repeated call limit",
+    "stored_status": "error",
+    "completed_history_messages": 0,
+    "provider": "stub"
+  },
+  {
+    "name": "vector_search_failure",
+    "status": "passed",
+    "request_id": "b540867cbbb44e7f8d95f5d26cded586",
+    "trace_id": "e7190f72c468f172fbfe623ce6643941",
+    "error": "RuntimeError: Controlled vector search failure",
+    "stored_status": "error",
+    "completed_history_messages": 0,
+    "provider": "stub"
+  }
+]

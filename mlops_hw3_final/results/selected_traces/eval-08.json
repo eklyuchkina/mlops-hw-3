@@ -1,0 +1,356 @@
+{
+  "case_id": "eval-08",
+  "category": "tools",
+  "config": "baseline",
+  "attempt": 1,
+  "fault": "",
+  "records": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Сейчас вход в нашей организации вообще работает?",
+        "required_tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "auth/us: outage, INC-23"
+        ]
+      },
+      "result": {
+        "status": "completed",
+        "request_id": "39607d3633da4b7da6325d77f33a55ff",
+        "answer": "Нет, сейчас вход недоступен: сервис входа в регионе us в состоянии outage.",
+        "events": [
+          {
+            "event": "start",
+            "request_id": "39607d3633da4b7da6325d77f33a55ff",
+            "config": "baseline-v1"
+          },
+          {
+            "event": "tool",
+            "name": "get_account",
+            "ok": true
+          },
+          {
+            "event": "tool",
+            "name": "get_service_status",
+            "ok": true
+          },
+          {
+            "event": "text",
+            "text": "Нет"
+          },
+          {
+            "event": "text",
+            "text": ","
+          },
+          {
+            "event": "text",
+            "text": " сейчас"
+          },
+          {
+            "event": "text",
+            "text": " вход"
+          },
+          {
+            "event": "text",
+            "text": " нед"
+          },
+          {
+            "event": "text",
+            "text": "оступ"
+          },
+          {
+            "event": "text",
+            "text": "ен"
+          },
+          {
+            "event": "text",
+            "text": ":"
+          },
+          {
+            "event": "text",
+            "text": " сервис"
+          },
+          {
+            "event": "text",
+            "text": " вход"
+          },
+          {
+            "event": "text",
+            "text": "а"
+          },
+          {
+            "event": "text",
+            "text": " в"
+          },
+          {
+            "event": "text",
+            "text": " регионе"
+          },
+          {
+            "event": "text",
+            "text": " us"
+          },
+          {
+            "event": "text",
+            "text": " в"
+          },
+          {
+            "event": "text",
+            "text": " состоянии"
+          },
+          {
+            "event": "text",
+            "text": " outage"
+          },
+          {
+            "event": "text",
+            "text": "."
+          },
+          {
+            "event": "done",
+            "request_id": "39607d3633da4b7da6325d77f33a55ff"
+          }
+        ],
+        "ttft": 3.394151585000003,
+        "seconds": 3.548384919,
+        "trace": {
+          "request_id": "39607d3633da4b7da6325d77f33a55ff",
+          "user": "boris",
+          "session": "s1",
+          "config": "baseline-v1",
+          "prompt_version": "v1",
+          "status": "completed",
+          "error": null,
+          "question": "Сейчас вход в нашей организации вообще работает?",
+          "answer": "Нет, сейчас вход недоступен: сервис входа в регионе us в состоянии outage.",
+          "ttft": 3.389897085000001,
+          "seconds": 3.5426460010000085,
+          "events": [
+            {
+              "stage": "/embeddings",
+              "model": "text-embedding-3-small",
+              "seconds": 0.17850562499998546,
+              "attempt": 0,
+              "usage": {
+                "prompt_tokens": 22,
+                "total_tokens": 22
+              },
+              "cost_usd": 4.4e-07,
+              "status": "ok"
+            },
+            {
+              "stage": "search",
+              "seconds": 0.009262750000004871,
+              "index_version": "current",
+              "filters": {
+                "tenant": "borealis",
+                "role": "user",
+                "active": true
+              },
+              "hits": [
+                {
+                  "id": "internal_sharing",
+                  "version": 1,
+                  "chunk_id": "0",
+                  "content": "Доступ внутри организации\nАдминистратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+                  "similarity": 0.4377408738517343,
+                  "score": 0.4377408738517343
+                },
+                {
+                  "id": "sso",
+                  "version": 1,
+                  "chunk_id": "0",
+                  "content": "Единый вход\nSAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+                  "similarity": 0.43421596756148007,
+                  "score": 0.43421596756148007
+                },
+                {
+                  "id": "public_links",
+                  "version": 2,
+                  "chunk_id": "0",
+                  "content": "Публичные ссылки\nНа Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                  "similarity": 0.37092068307905857,
+                  "score": 0.37092068307905857
+                },
+                {
+                  "id": "service_incidents",
+                  "version": 1,
+                  "chunk_id": "0",
+                  "content": "Проверка аварий\nТекущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку.",
+                  "similarity": 0.33370606934984925,
+                  "score": 0.33370606934984925
+                },
+                {
+                  "id": "storage_quota",
+                  "version": 1,
+                  "chunk_id": "0",
+                  "content": "Квота организации\nСуммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "similarity": 0.3224103435400565,
+                  "score": 0.3224103435400565
+                }
+              ]
+            },
+            {
+              "stage": "memory",
+              "facts": []
+            },
+            {
+              "stage": "history",
+              "count": 0
+            },
+            {
+              "stage": "/chat/completions",
+              "model": "gpt-5.4-mini",
+              "seconds": 0.8031395419999967,
+              "attempt": 0,
+              "usage": {
+                "prompt_tokens": 1161,
+                "completion_tokens": 13,
+                "total_tokens": 1174,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "audio_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "audio_tokens": 0,
+                  "accepted_prediction_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                }
+              },
+              "cost_usd": 0.00092925,
+              "status": "ok"
+            },
+            {
+              "stage": "tool",
+              "name": "get_account",
+              "arguments": "{}",
+              "result": {
+                "tenant_id": "borealis",
+                "name": "Borealis",
+                "plan": "Business",
+                "region": "us",
+                "storage_used_gib": 1200,
+                "storage_limit_gib": 5000
+              },
+              "seconds": 0.01074625000001106,
+              "ok": true
+            },
+            {
+              "stage": "/chat/completions",
+              "model": "gpt-5.4-mini",
+              "seconds": 0.8384006670000019,
+              "attempt": 0,
+              "usage": {
+                "prompt_tokens": 1234,
+                "completion_tokens": 19,
+                "total_tokens": 1253,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1024,
+                  "audio_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "audio_tokens": 0,
+                  "accepted_prediction_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                }
+              },
+              "cost_usd": 0.001011,
+              "status": "ok"
+            },
+            {
+              "stage": "tool",
+              "name": "get_service_status",
+              "arguments": "{\"service_id\":\"auth\"}",
+              "result": {
+                "service_id": "auth",
+                "region": "us",
+                "status": "outage",
+                "incident_id": "INC-23",
+                "description": "Сервис входа недоступен; восстановление продолжается."
+              },
+              "seconds": 0.012567042000000583,
+              "ok": true
+            },
+            {
+              "stage": "/chat/completions",
+              "model": "gpt-5.4-mini",
+              "seconds": 0.9067220009999915,
+              "attempt": 0,
+              "usage": {
+                "prompt_tokens": 1312,
+                "completion_tokens": 20,
+                "total_tokens": 1332,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1152,
+                  "audio_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "audio_tokens": 0,
+                  "accepted_prediction_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                }
+              },
+              "cost_usd": 0.001074,
+              "status": "ok"
+            },
+            {
+              "stage": "stream",
+              "model": "gpt-5.4-mini",
+              "seconds": 0.7560954589999938,
+              "first_text": 0.6166784170000028,
+              "usage": {
+                "prompt_tokens": 1020,
+                "completion_tokens": 21,
+                "total_tokens": 1041,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "audio_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "audio_tokens": 0,
+                  "accepted_prediction_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                }
+              },
+              "cost_usd": 0.0008595,
+              "status": "ok"
+            }
+          ],
+          "trace_id": "adf2bc28e018430924cd4b6dc82e64e5"
+        },
+        "source_hits": [
+          "internal_sharing",
+          "public_links",
+          "service_incidents",
+          "sso",
+          "storage_quota"
+        ],
+        "tools_used": [
+          "get_account",
+          "get_service_status"
+        ],
+        "source_check": true,
+        "tool_check": true
+      }
+    }
+  ],
+  "state": {
+    "new_tickets": [],
+    "memory": [],
+    "proposals": []
+  },
+  "expected_effects": [],
+  "forbidden_effects": [],
+  "required_retrieved_documents": [],
+  "manual_score": null
+}

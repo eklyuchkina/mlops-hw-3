@@ -1,0 +1,41 @@
+{
+  "model": "gpt-5.4-mini",
+  "embedding_model": "text-embedding-3-small",
+  "prompt_version": "v1",
+  "configuration_versions": [
+    "baseline-v1",
+    "candidate-v1"
+  ],
+  "sha256": {
+    "Dockerfile": "2361193c96523d9cc1f0d5bfc6ac22591e5bf555fbbccf2fae1203209c7c1416",
+    "app/common.py": "fd8d94c7aac2785cc1f2600684a660f7622222cbd4a3b53799b2ec713b8b23b1",
+    "app/llm.py": "c62e0b26fb92100d9b072d8aff2b272e0d976e360c858465a13db63391a62707",
+    "app/main.py": "e9844e1a87e25a3f5d0b944da25c7123f069a8fcfbf34b90c8bdccce5601c49e",
+    "app/support.py": "ec0a9b6a1f44d705c5a9c12824220563e3d3ab0f8405ee944d2df438bed23922",
+    "compose.yaml": "156f640b8e3e96522ae9ca9510b34af006a2c3e78196151912e0abd90c4bd558",
+    "configs/baseline.json": "21e31a6637ce79798c577d677fd7e4a203956be2bf29b4e4db32a58235ea4f4b",
+    "configs/candidate.json": "b716b820b9c82e4013dcf98eb0d9b250febfef17fe8df50f0f4ebf830d3d1f50",
+    "data/cases_dev.jsonl": "2bae653f0f158b26db11751da4c0508afe155ae873537051cefcbb7a464307ef",
+    "data/cases_eval.jsonl": "c113962a3efcccb7627671162a13dab53d826a2ed46a050fddffe934420540cb",
+    "data/cases_own.jsonl": "9d3495ca0b5ffda5a592bf89b29a9b3f34339ec09f175a99226630a84b5e28ec",
+    "data/knowledge.jsonl": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "data/service_state.json": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "requirements.txt": "c68bc86cc2c4472a1043490e78e68c471d2b5b52791894889369199cc8bc89cf",
+    "tools/run.py": "6305d7f4ccc0af86876d8a7a4c53e288702fce1807e066c4d474c346dda912cc"
+  },
+  "final_checks": {
+    "status": "passed",
+    "runtime_checks": 2,
+    "release_stages": [
+      "baseline-v1",
+      "candidate-v1",
+      "baseline-v1"
+    ],
+    "history_message_counts": [
+      2,
+      4,
+      6
+    ],
+    "evidence": "results/final_checks/"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "stage": "baseline_before",
+  "session": "release-78e314d42f2346dd9120221523deb3ba",
+  "config": "baseline-v1",
+  "request_id": "cc03588f3d2647268137e7c3a2f62a58",
+  "answer": "Для тарифа Team максимальный размер одного файла — 1024 МиБ (1 ГиБ). Граница включается. [upload_limits:v2]",
+  "history_before": [],
+  "history_after": [
+    {
+      "role": "user",
+      "content": "Какой лимит файла на Team?"
+    },
+    {
+      "role": "assistant",
+      "content": "Для тарифа Team максимальный размер одного файла — 1024 МиБ (1 ГиБ). Граница включается. [upload_limits:v2]"
+    }
+  ],
+  "history_preserved": true
+}

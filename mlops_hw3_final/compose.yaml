@@ -1,0 +1,52 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: local
+      POSTGRES_DB: agent
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U agent']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: 'true'
+    ports: ['127.0.0.1:16686:16686']
+  support:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://agent:local@db/agent
+    depends_on:
+      db: {condition: service_healthy}
+    command: uvicorn app.support:app --host 0.0.0.0 --port 8001
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  agent:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://agent:local@db/agent
+      SUPPORT_URL: http://support:8001
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      db: {condition: service_healthy}
+      support: {condition: service_healthy}
+      jaeger: {condition: service_started}
+    ports: ['127.0.0.1:8000:8000']
+    volumes: ['./results:/work/results', './data:/work/data:ro']
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  db:

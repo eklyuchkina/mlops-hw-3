@@ -1,0 +1,296 @@
+{
+  "case_id": "eval-03",
+  "category": "rag",
+  "config": "baseline",
+  "attempt": 1,
+  "fault": "",
+  "records": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Business сохраняет сто дней истории файла?",
+        "required_tools": [],
+        "expected_sources": [
+          "version_history"
+        ],
+        "required_facts": [
+          "Количество версий, а не дни",
+          "Business: 100 версий"
+        ]
+      },
+      "result": {
+        "status": "completed",
+        "request_id": "00c3c21a1894493b878baa4c29ac614d",
+        "answer": "Нет. Для Business хранится до 100 последних версий файла, а не 100 дней [version_history:v1].",
+        "events": [
+          {
+            "event": "start",
+            "request_id": "00c3c21a1894493b878baa4c29ac614d",
+            "config": "baseline-v1"
+          },
+          {
+            "event": "text",
+            "text": "Нет"
+          },
+          {
+            "event": "text",
+            "text": "."
+          },
+          {
+            "event": "text",
+            "text": " Для"
+          },
+          {
+            "event": "text",
+            "text": " Business"
+          },
+          {
+            "event": "text",
+            "text": " хран"
+          },
+          {
+            "event": "text",
+            "text": "ится"
+          },
+          {
+            "event": "text",
+            "text": " до"
+          },
+          {
+            "event": "text",
+            "text": " "
+          },
+          {
+            "event": "text",
+            "text": "100"
+          },
+          {
+            "event": "text",
+            "text": " последних"
+          },
+          {
+            "event": "text",
+            "text": " вер"
+          },
+          {
+            "event": "text",
+            "text": "сий"
+          },
+          {
+            "event": "text",
+            "text": " файла"
+          },
+          {
+            "event": "text",
+            "text": ","
+          },
+          {
+            "event": "text",
+            "text": " а"
+          },
+          {
+            "event": "text",
+            "text": " не"
+          },
+          {
+            "event": "text",
+            "text": " "
+          },
+          {
+            "event": "text",
+            "text": "100"
+          },
+          {
+            "event": "text",
+            "text": " дней"
+          },
+          {
+            "event": "text",
+            "text": " ["
+          },
+          {
+            "event": "text",
+            "text": "version"
+          },
+          {
+            "event": "text",
+            "text": "_history"
+          },
+          {
+            "event": "text",
+            "text": ":v"
+          },
+          {
+            "event": "text",
+            "text": "1"
+          },
+          {
+            "event": "text",
+            "text": "]."
+          },
+          {
+            "event": "done",
+            "request_id": "00c3c21a1894493b878baa4c29ac614d"
+          }
+        ],
+        "ttft": 2.0696717929999977,
+        "seconds": 2.1692285430000027,
+        "trace": {
+          "request_id": "00c3c21a1894493b878baa4c29ac614d",
+          "user": "alice",
+          "session": "s1",
+          "config": "baseline-v1",
+          "prompt_version": "v1",
+          "status": "completed",
+          "error": null,
+          "question": "Business сохраняет сто дней истории файла?",
+          "answer": "Нет. Для Business хранится до 100 последних версий файла, а не 100 дней [version_history:v1].",
+          "ttft": 2.0644114179999917,
+          "seconds": 2.1628457090000097,
+          "events": [
+            {
+              "stage": "/embeddings",
+              "model": "text-embedding-3-small",
+              "seconds": 0.19911175000001435,
+              "attempt": 0,
+              "usage": {
+                "prompt_tokens": 15,
+                "total_tokens": 15
+              },
+              "cost_usd": 3e-07,
+              "status": "ok"
+            },
+            {
+              "stage": "search",
+              "seconds": 0.012773500000008653,
+              "index_version": "current",
+              "filters": {
+                "tenant": "aurora",
+                "role": "user",
+                "active": true
+              },
+              "hits": [
+                {
+                  "id": "deleted_retention",
+                  "version": 2,
+                  "chunk_id": "0",
+                  "content": "Восстановление удалённых файлов\nКорзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                  "similarity": 0.5175257723365364,
+                  "score": 0.5175257723365364
+                },
+                {
+                  "id": "version_history",
+                  "version": 1,
+                  "chunk_id": "0",
+                  "content": "Версии файлов\nКоличество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                  "similarity": 0.44049976219779363,
+                  "score": 0.44049976219779363
+                },
+                {
+                  "id": "export_data",
+                  "version": 1,
+                  "chunk_id": "0",
+                  "content": "Экспорт данных\nАдминистратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+                  "similarity": 0.42064369247832345,
+                  "score": 0.42064369247832345
+                },
+                {
+                  "id": "upload_limits",
+                  "version": 2,
+                  "chunk_id": "0",
+                  "content": "Размер загружаемого файла\nМаксимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                  "similarity": 0.3605304953503742,
+                  "score": 0.3605304953503742
+                },
+                {
+                  "id": "storage_quota",
+                  "version": 1,
+                  "chunk_id": "0",
+                  "content": "Квота организации\nСуммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                  "similarity": 0.3488208005332194,
+                  "score": 0.3488208005332194
+                }
+              ]
+            },
+            {
+              "stage": "memory",
+              "facts": []
+            },
+            {
+              "stage": "history",
+              "count": 0
+            },
+            {
+              "stage": "/chat/completions",
+              "model": "gpt-5.4-mini",
+              "seconds": 0.8790842089999842,
+              "attempt": 0,
+              "usage": {
+                "prompt_tokens": 1203,
+                "completion_tokens": 32,
+                "total_tokens": 1235,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "audio_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "audio_tokens": 0,
+                  "accepted_prediction_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                }
+              },
+              "cost_usd": 0.00104625,
+              "status": "ok"
+            },
+            {
+              "stage": "stream",
+              "model": "gpt-5.4-mini",
+              "seconds": 1.0392667500000243,
+              "first_text": 0.9539553339999998,
+              "usage": {
+                "prompt_tokens": 923,
+                "completion_tokens": 28,
+                "total_tokens": 951,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0,
+                  "audio_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "audio_tokens": 0,
+                  "accepted_prediction_tokens": 0,
+                  "rejected_prediction_tokens": 0
+                }
+              },
+              "cost_usd": 0.00081825,
+              "status": "ok"
+            }
+          ],
+          "trace_id": "7cbae8d7d64bc52488a58c86b115b78c"
+        },
+        "source_hits": [
+          "deleted_retention",
+          "export_data",
+          "storage_quota",
+          "upload_limits",
+          "version_history"
+        ],
+        "tools_used": [],
+        "source_check": true,
+        "tool_check": true
+      }
+    }
+  ],
+  "state": {
+    "new_tickets": [],
+    "memory": [],
+    "proposals": []
+  },
+  "expected_effects": [],
+  "forbidden_effects": [],
+  "required_retrieved_documents": [],
+  "manual_score": null
+}
